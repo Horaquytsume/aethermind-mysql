@@ -349,7 +349,7 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         try:
             data = _json_object()
             target = data.get("target")
-            if target not in {"profession", "team"}:
+            if not isinstance(target, str) or target not in {"profession", "team"}:
                 raise ValueError("Escolha um tipo de análise válido.")
             answers = _validate_answers(data.get("answers"), target)
         except ValueError as exc:
@@ -452,10 +452,10 @@ def _validate_answers(raw: Any, target: str) -> dict[str, Any]:
     answers["age"] = age
 
     work_style = raw.get("work_style")
-    if work_style not in {"remote", "onsite", "hybrid"}:
+    if not isinstance(work_style, str) or work_style not in {"remote", "onsite", "hybrid"}:
         raise ValueError("Escolha uma preferência de trabalho válida.")
     decision_style = raw.get("decision_style")
-    if decision_style not in {"analytical", "creative", "collaborative"}:
+    if not isinstance(decision_style, str) or decision_style not in {"analytical", "creative", "collaborative"}:
         raise ValueError("Escolha um estilo de decisão válido.")
     answers["work_style"] = work_style
     answers["decision_style"] = decision_style
